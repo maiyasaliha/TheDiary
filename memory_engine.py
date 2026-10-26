@@ -82,7 +82,7 @@ def read_entry(arr, index):
 def store_entry(entry, arr, index):
     start = index * CHUNK_SIZE
     length = len(entry.encode())
-    arr[start] = length
+    arr[start] = length % 256
     text_start = start + 1
     stop = text_start + length
     arr[text_start:stop] = entry.encode()
