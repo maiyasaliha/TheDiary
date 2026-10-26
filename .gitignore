@@ -1,3 +1,6 @@
 # state files
 memory.txt
 metadata.json
+
+__pycache__/
+*.pyc
