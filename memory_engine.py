@@ -69,6 +69,7 @@ REPLACEMENTS = {
 FILLERS = ["maybe", "i guess", "sort of", "almost", "i think",
            "somehow", "or something", "if i'm honest", "more or less"]
 
+# read an entry from memory block(~ram)
 def read_entry(arr, index):
     start = index * CHUNK_SIZE
     n = arr[start]
@@ -77,6 +78,7 @@ def read_entry(arr, index):
     entry = arr[text_start:stop]
     return entry.decode()
 
+# store an entry into memory block(~ram) for immediate read
 def store_entry(entry, arr, index):
     start = index * CHUNK_SIZE
     length = len(entry.encode())
@@ -84,17 +86,20 @@ def store_entry(entry, arr, index):
     text_start = start + 1
     stop = text_start + length
     arr[text_start:stop] = entry.encode()
-    
+
+# save memory block into memory file(~disk) for persitence
 def save_memory(arr, filename):
     with open(filename, "wb") as file:
         file.write(arr)
-        
+
+# load memory block from memory file(~disk)     
 def load_memory(filename):
     if Path(filename).exists():
         with open(filename, "rb") as file:
             return bytearray(file.read()) # will throw when stroing entry becasue read() returns immutable bytes, not bytearray
     else: return bytearray(TOTAL)
 
+# paraphrase word to become more uncertain
 def paraphrase(words):
     length = len(words)
     words_to_replace = []
@@ -110,14 +115,16 @@ def paraphrase(words):
         index_to_replace = random.choice(words_to_replace)
         words[index_to_replace] = REPLACEMENTS[words[index_to_replace].lower()]
     return " ".join(words)
-    
+
+# add filler words    
 def filler(words):
     length = len(words)
     filler_word = random.choice(FILLERS)
     random_position = random.randrange(length + 1)
     words.insert(random_position, filler_word)
     return " ".join(words)
-    
+
+# sort of glitch and borrow a word from neighbouring entry
 def borrow(words, arr, index):
     length = len(words)
     neighbours = [n for n in (index - 1, index + 1) if 0 <= n < NUM_ENTRIES]
@@ -131,7 +138,8 @@ def borrow(words, arr, index):
     word_to_add = random.choice(neighbour_words)
     words.insert(random_position, word_to_add)
     return " ".join(words)
-    
+
+# recall the entry and warp as it recalls
 def recall(arr, index):
     entry = read_entry(arr, index)
     words = entry.split()
@@ -151,8 +159,8 @@ def recall(arr, index):
         
     
 #test
-arr = bytearray(TOTAL)
-store_entry("i think we laughed in the warm rain", arr, 0)
-store_entry("the bus never came so we walked home", arr, 1)
-for _ in range(20):
-    print(recall(arr, 0))
+# arr = bytearray(TOTAL)
+# store_entry("i think we laughed in the warm rain", arr, 0)
+# store_entry("the bus never came so we walked home", arr, 1)
+# for _ in range(20):
+#     print(recall(arr, 0))
