@@ -95,7 +95,7 @@ def main():
         print("But if you need help, just shout for it.")
 
     while True:         
-        choice = input("So, what do you wanna do?" + "\n").strip().lower()
+        choice = input("So, what next?" + "\n").strip().lower()
         
         if choice == 'write':
             write_entry(arr, meta)
@@ -107,7 +107,7 @@ def main():
             save_meta(meta, METADATA_FILENAME)
         elif choice == 'help':
             display_menu()
-        elif choice == 'exit':
+        elif choice == 'ciao':
             print("I'll remember for you till you're back again.")
             memory_engine.save_memory(arr, MEMORY_FILENAME)
             save_meta(meta, METADATA_FILENAME)
