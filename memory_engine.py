@@ -76,7 +76,7 @@ def read_entry(arr, index):
     text_start = start + 1
     stop = text_start + n
     entry = arr[text_start:stop]
-    return entry.decode()
+    return entry.decode('utf-8', errors='replace')
 
 # store an entry into memory block(~ram) for immediate read
 def store_entry(entry, arr, index):

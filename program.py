@@ -101,7 +101,7 @@ def main():
             write_entry(arr, meta)
             save_meta(meta, METADATA_FILENAME)
         elif choice == 'list':
-            list_entries(arr)
+            list_entries(arr, meta)
         elif choice == 'view':
             retrieve_entry(arr, meta)
             save_meta(meta, METADATA_FILENAME)
