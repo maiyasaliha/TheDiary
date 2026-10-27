@@ -34,7 +34,7 @@ def save_memory(arr, filename):
 def load_memory(filename):
     if Path(filename).exists():
         with open(filename, "rb") as file:
-            return bytearray(file.read()) # will throw when stroing entry becasue read() returns immutable bytes, not bytearray
+            return bytearray(file.read()) # will throw when stroing entry becasue read() returns immutable bytes, not bytearray, so wrap with bytearray
     else: return bytearray(TOTAL)
         
  # find next free index to write to (least accessed memory)
@@ -58,10 +58,3 @@ def load_meta(filename):
             with open(filename, "r", encoding="utf-8") as file:
                 return json.load(file)
     else: return [{"last_seen": 0} for _ in range(NUM_ENTRIES)]
-   
-#test
-# arr = bytearray(TOTAL)
-# store_entry("i think we laughed in the warm rain", arr, 0)
-# store_entry("the bus never came so we walked home", arr, 1)
-# for _ in range(20):
-#     print(recall(arr, 0))

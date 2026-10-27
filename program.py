@@ -34,7 +34,7 @@ def main():
         elif choice == 'list':
             d.list_entries()
         elif choice == 'view':
-            if not d.has_entries:
+            if not d.has_entries():
                 print("Nothing to look back on yet, maybe write first?")
             else:
                 while True:

@@ -38,6 +38,7 @@ class Diary:
         if 0 <= idx < memory_engine.NUM_ENTRIES:
             if not memory_engine.read_entry(self.arr, idx):
                 print("No entry there yet ")
+                return False
             else: 
                 print(retelling.recall(self.arr, idx)) #recall stores it already, since mutation happens as recall happens
                 self.meta[idx]["last_seen"] = time.time()
