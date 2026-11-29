@@ -1,6 +1,7 @@
 # state files
 memory.txt
 metadata.json
+ledger.json
 
 __pycache__/
 *.pyc

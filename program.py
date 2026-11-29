@@ -4,6 +4,7 @@ import diary
 
 MEMORY_FILENAME = "memory.txt"
 METADATA_FILENAME = "metadata.json"
+LEDGER_FILE = "ledger.json"
         
 # display menu
 def display_menu():
@@ -14,7 +15,7 @@ def display_menu():
 
 # main function to run the diary program
 def main():
-    d = diary.Diary(MEMORY_FILENAME, METADATA_FILENAME)
+    d = diary.Diary(MEMORY_FILENAME, METADATA_FILENAME, LEDGER_FILE)
     # check if memory exists
     first_run = not Path(MEMORY_FILENAME).exists()
     

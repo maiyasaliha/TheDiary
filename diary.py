@@ -1,15 +1,18 @@
 import memory_engine
 import retelling
+import ledger
 from datetime import datetime
 import time
 import uuid
 
 class Diary:
-    def __init__(self, memory_file, meta_file):
+    def __init__(self, memory_file, meta_file, ledger_file):
         self.arr = memory_engine.load_memory(memory_file)
         self.meta = memory_engine.load_meta(meta_file)
+        self.ledger = ledger.load_ledger(ledger_file)
         self.memory_file = memory_file
         self.meta_file = meta_file
+        self.ledger_file = ledger_file
     
     # write an entry
     def write_entry(self, text):
@@ -19,7 +22,8 @@ class Diary:
         memory_engine.store_entry(entry, self.arr, idx)
         self.meta[idx]["last_seen"] = time.time()
         self.meta[idx]["id"] = entry_id
-        self.save() #save both memory and metadata
+        self.ledger[entry_id] = {"original": entry, "real": True, "written": time.time()} # for every real entry written
+        self.save() #save both memory and metadata and ledger
         print("saved! ")
         
     # list all entries
@@ -60,6 +64,10 @@ class Diary:
     def save_meta(self):
         memory_engine.save_meta(self.meta, self.meta_file)
         
+    def save_ledger(self):
+        ledger.save_ledger(self.ledger, self.ledger_file)
+        
     def save(self):
         self.save_memory()
         self.save_meta()
+        self.save_ledger()
