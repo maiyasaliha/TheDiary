@@ -1,7 +1,9 @@
 import random
 
+#i kind of want to keep the max words, threshold and chance fed in instead of coded into the functions below
 MAX_WORDS = 15
 CONFABULATION_THRESHOLD = 4
+CONFAB_CHANCE = 0.15
 
 def build_table(entries): 
     table = {}
@@ -25,7 +27,6 @@ def can_confabulate(table, threshold):
     for continuations in table.values():
         if len(set(continuations)) > 1:
             branch_points += 1
-    print(branch_points)
     return branch_points >= threshold
 
 #test

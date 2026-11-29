@@ -1,11 +1,13 @@
 import memory_engine
 import retelling
 import ledger
+import confabulator
 from datetime import datetime
 import time
 import uuid
+import random
 
-class Diary:
+class Diary:    
     def __init__(self, memory_file, meta_file, ledger_file):
         self.arr = memory_engine.load_memory(memory_file)
         self.meta = memory_engine.load_meta(meta_file)
@@ -50,6 +52,7 @@ class Diary:
                 print(retelling.recall(self.arr, idx)) #recall stores it already, since mutation happens as recall happens
                 self.meta[idx]["last_seen"] = time.time()
                 self.save() #save both memory and metadata
+                self.maybe_confabulate() #viewing can choose to confabulate
                 return True
         else:
             print("That entry does not exist ")
@@ -57,7 +60,24 @@ class Diary:
     
     def has_entries(self):
         return any(slot["last_seen"] != 0 for slot in self.meta)
-        
+    
+    def maybe_confabulate(self):
+        entries = []
+        for i in range(memory_engine.NUM_ENTRIES):
+            if self.meta[i]["last_seen"] != 0:
+                entries.append(memory_engine.read_entry(self.arr, i))
+        table = confabulator.build_table(entries)
+        if not confabulator.can_confabulate(table, confabulator.CONFABULATION_THRESHOLD): return
+        if random.random() >= confabulator.CONFAB_CHANCE : return
+        fake_entry = datetime.now().strftime("%Y-%m-%d %H:%M") + " | " + confabulator.generate(table, confabulator.MAX_WORDS)
+        idx = memory_engine.next_free_index(self.meta)
+        entry_id = str(uuid.uuid4())
+        memory_engine.store_entry(fake_entry, self.arr, idx)
+        self.meta[idx]["last_seen"] = time.time()
+        self.meta[idx]["id"] = entry_id
+        self.ledger[entry_id] = {"original": fake_entry, "real": False, "written": time.time()} # save the false entries into the ledger as well
+        self.save() #save both memory and metadata and ledger
+
     def save_memory(self):
         memory_engine.save_memory(self.arr, self.memory_file)
 
