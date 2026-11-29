@@ -18,7 +18,7 @@ class Diary:
         entry_id = str(uuid.uuid4())
         memory_engine.store_entry(entry, self.arr, idx)
         self.meta[idx]["last_seen"] = time.time()
-        self.meta[idk]["id"] = entry_id
+        self.meta[idx]["id"] = entry_id
         self.save() #save both memory and metadata
         print("saved! ")
         
