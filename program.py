@@ -10,6 +10,7 @@ def display_menu():
     print("'write' to write an entry")
     print("'list' to list all your entries")
     print("'view' to retrieve an entry")
+    print("'ciao' to leave")
 
 # main function to run the diary program
 def main():
