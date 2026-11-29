@@ -57,4 +57,4 @@ def load_meta(filename):
     if Path(filename).exists():
             with open(filename, "r", encoding="utf-8") as file:
                 return json.load(file)
-    else: return [{"last_seen": 0} for _ in range(NUM_ENTRIES)]
+    else: return [{"last_seen": 0, "id": None} for _ in range(NUM_ENTRIES)]

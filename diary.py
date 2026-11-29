@@ -2,6 +2,7 @@ import memory_engine
 import retelling
 from datetime import datetime
 import time
+import uuid
 
 class Diary:
     def __init__(self, memory_file, meta_file):
@@ -14,8 +15,10 @@ class Diary:
     def write_entry(self, text):
         entry = datetime.now().strftime("%Y-%m-%d %H:%M") + " | " + text
         idx = memory_engine.next_free_index(self.meta)
+        entry_id = str(uuid.uuid4())
         memory_engine.store_entry(entry, self.arr, idx)
         self.meta[idx]["last_seen"] = time.time()
+        self.meta[idk]["id"] = entry_id
         self.save() #save both memory and metadata
         print("saved! ")
         
