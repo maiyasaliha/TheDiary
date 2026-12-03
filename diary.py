@@ -103,18 +103,20 @@ class Diary:
                 
                 #what is in the memory currently: for every real record show original vs now
                 if record["real"]:
-                    file.write("original: " + record["original"] + "\n")
-                    file.write("remembered: " + remembered_record + "\n")
+                    file.write("original:\n" + record["original"] + "\n")
+                    file.write("remembered:\n" + remembered_record + "\n")
                 
                 #never happened: fully confabulated
                 if not record["real"]:
-                    file.write("never happened: " + record["original"] + "\n")
+                    file.write("never happened:\n")
+                    file.write("planted:\n" + record["original"] + "\n")
+                    file.write("now:\n" + remembered_record + "\n")
                     
             #originally written but overwritten
             for ledger_id in self.ledger:
                 if ledger_id not in current_ids:
                     if self.ledger[ledger_id]["real"]:
-                        file.write("real and forgotten: " + self.ledger[ledger_id]["original"] + "\n")
+                        file.write("real and forgotten:\n" + self.ledger[ledger_id]["original"] + "\n")
                     else:
-                        file.write("confab and forgotten: " + self.ledger[ledger_id]["original"] + "\n")
+                        file.write("confab and forgotten:\n" + self.ledger[ledger_id]["original"] + "\n")
                         

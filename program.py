@@ -12,6 +12,7 @@ def display_menu():
     print("'list' to list all your entries")
     print("'view' to retrieve an entry")
     print("'ciao' to leave")
+    print("'reveal' to ... wait reveal?")
 
 # main function to run the diary program
 def main():
@@ -47,6 +48,9 @@ def main():
                         break
         elif choice == 'help':
             display_menu()
+        elif choice == 'reveal':
+            d.reveal()
+            print("reveal what exactly?")
         elif choice == 'ciao':
             print("I'll remember for you till you're back again.")
             d.save()
