@@ -2,6 +2,7 @@
 memory.txt
 metadata.json
 ledger.json
+reveal.txt
 
 __pycache__/
 *.pyc

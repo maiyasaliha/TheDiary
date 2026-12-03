@@ -91,3 +91,30 @@ class Diary:
         self.save_memory()
         self.save_meta()
         self.save_ledger()
+
+    def reveal(self):
+        with open("reveal.txt", "w", encoding="utf-8") as file:
+            current_ids = {self.meta[i]["id"] for i in range(memory_engine.NUM_ENTRIES) if self.meta[i]["last_seen"] != 0}
+            for idx in range(memory_engine.NUM_ENTRIES):
+                if self.meta[idx]["last_seen"] == 0: continue
+                entry_id = self.meta[idx]["id"] #uuid
+                record = self.ledger[entry_id]
+                remembered_record = memory_engine.read_entry(self.arr, idx)
+                
+                #what is in the memory currently: for every real record show original vs now
+                if record["real"]:
+                    file.write("original: " + record["original"] + "\n")
+                    file.write("remembered: " + remembered_record + "\n")
+                
+                #never happened: fully confabulated
+                if not record["real"]:
+                    file.write("never happened: " + record["original"] + "\n")
+                    
+            #originally written but overwritten
+            for ledger_id in self.ledger:
+                if ledger_id not in current_ids:
+                    if self.ledger[ledger_id]["real"]:
+                        file.write("real and forgotten: " + self.ledger[ledger_id]["original"] + "\n")
+                    else:
+                        file.write("confab and forgotten: " + self.ledger[ledger_id]["original"] + "\n")
+                        
